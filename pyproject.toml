@@ -18,7 +18,7 @@ dependencies = [
     "conservation-kernel @ git+https://github.com/wking53214/Conservation_Kernel.git@32e6a19729eb9d4fb367b0c666f5e0ee633d59cf",
     "governance-gateway @ git+https://github.com/wking53214/Governance_Gateway.git@1e9a06465aab70098e50f3c5e71e74d6fa310b66",
     "cognitive-continuity-constitution @ git+https://github.com/wking53214/CCC.git@f1710d60bd850b566db616900791c56a09fc17a1",
-    "cns @ git+https://github.com/wking53214/CNS.git@d085e5f92874e90978d401a19497f399766a4d18",
+    "cns @ git+https://github.com/wking53214/CNS.git@v4.3.0",
 ]
 
 [project.optional-dependencies]
