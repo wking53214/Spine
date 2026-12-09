@@ -16,6 +16,13 @@ at CCC are about the document HERALD read. **Spine is the one place that imports
 output becomes the next hop's input. Until now those three steps were written inside a test script in CNS
 (`chains/evidence_spine.py`); this repository is where a production caller gets them.
 
+## Role within the ≡TACK stack
+
+- **Depends on.** The five hop repositories and CNS, each pinned to an exact commit or tag in `pyproject.toml` (INSPECTED 2026-12-09): HERALD `bd2908d`, TIE `5465268`, Conservation_Kernel `32e6a19`, Governance_Gateway `1e9a064`, CCC `f1710d6`, CNS `v4.4.0`. Python 3.11 or newer.
+- **Depended on by.** Declared, not verified: CNS's README says Spine ships the library functions of the evidence spine. No other consumer was found.
+- **How verified.** `pytest -q` runs 43 tests against the real repositories at those pins (EXECUTED 2026-12-09, Python 3.13, 43 passed). CI (`.github/workflows/tests.yml`) runs the same on Python 3.11 and 3.12 with a non-editable install; it was not run here.
+- **Library, not a service.** There is no server, command line or running process in this repository.
+
 ## What is here
 
 | module | hand-off |
@@ -48,6 +55,25 @@ kernel registers, a root whose content is a different text from the one TIE veri
 a roster that compares the seats' readings, as `tests/test_roster.py` does. With no TIE evidence at all, `kernel_root`
 still returns a root of one uncited proposition at the default INFERENCE status, and the kernel registers it; the same
 root as a FACT is refused.
+
+## Example
+
+The three hand-offs, with the real HERALD and TIE hops from `tests/chain.py` standing in for the upstream steps. Run it from the repository root after `pip install ".[dev]"`, with `PYTHONPATH=tests`:
+
+```python
+from chain import INVOICE, herald_read, tie_evidence
+from governance_gateway.models import Authority
+from spine import ccc_ingest, door, kernel_root
+
+document, gate, claims, export = herald_read()      # HERALD reads the document and signs an export
+evidence = tie_evidence(export)                      # TIE takes the export as evidence
+kernel, root = kernel_root(evidence, document.source_id, INVOICE,
+                           root_guard=lambda artifact: False)   # the deployment's guard; this one refuses
+entry = door(root, document.source_id, authority=Authority(actor="a-deployment", grant="read"))
+attempt = ccc_ingest(INVOICE, document.source_id)
+```
+
+It builds a kernel and a root with one proposition per TIE record (5 in this run), the artifact for the gateway and the attempt for CCC (EXECUTED 2026-12-09). Nothing here asks any gate to decide: that is the deployment's roster.
 
 ## Install and test
 
