@@ -58,7 +58,7 @@ pytest -q
 
 Every dependency is pinned to an exact commit in `pyproject.toml`, so an install gets the same code every time; moving a
 pin is a reviewed change. `tests/test_roster.py` feeds Spine's output to the real gates and a real roster and checks the
-refusals: another text at CCC, an authority the gateway does not hold, a root built from other words. It runs the roster twice over CCC: once with CCC's two safety opt-outs on, and once built the way a deployment builds it (a write permission and a human verifier, no opt-outs), where the one write the roster judged goes through once and nothing else does. All six pins were moved together on 2026-11-19 and the 43 tests pass in a fresh install at them (EXECUTED).
+refusals: another text at CCC, an authority the gateway does not hold, a root built from other words. It runs the roster twice over CCC: once with CCC's two safety opt-outs on, and once built the way a deployment builds it (a write permission and a human verifier, no opt-outs), where the one write the roster judged goes through once and nothing else does. The five commit pins were last moved together on 2026-11-20; the CNS pin was moved on its own to v4.3.0 on 2026-11-29 and to v4.4.0 on 2026-12-03. As counted on 2026-12-09 the five commit pins are behind their repositories' main by 10 (HERALD), 19 (TIE), 8 (Conservation_Kernel), 13 (Governance_Gateway) and 8 (CCC) commits. The 43 tests pass in a fresh install at the current pins (EXECUTED 2026-12-09 at `a0e0e74`).
 
 ## What this does not prove
 
