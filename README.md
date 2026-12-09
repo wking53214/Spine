@@ -10,7 +10,7 @@ The production hand-offs of the evidence spine. One document goes through five r
 | Governance_Gateway | judges the artifact at its admission door |
 | CCC | judges the attempt to take the document into its store |
 
-Each repository is tested alone and none imports another. What no single suite can see is the seams: whether the
+Each of the five repositories is tested alone and none imports another. Spine itself also imports CNS (`cns_composition.super_gate.Judged`, in `spine/ccc.py` and `spine/readers.py`), a sixth pin in `pyproject.toml`. What no single suite can see is the seams: whether the
 evidence that reaches the kernel is the evidence TIE produced, and whether the artifact at the gateway and the attempt
 at CCC are about the document HERALD read. **Spine is the one place that imports them together** and says how one hop's
 output becomes the next hop's input. Until now those three steps were written inside a test script in CNS
