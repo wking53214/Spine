@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "spine"
 version = "0.1.0"
-description = "The production hand-offs of the evidence spine: TIE to the kernel, the kernel to the gateway, the document to CCC."
+description = "The hand-offs of the evidence spine, as a library with no production caller yet: TIE to the kernel, the kernel to the gateway, the document to CCC."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "Apache-2.0" }
