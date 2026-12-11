@@ -1,6 +1,6 @@
 # Spine
 
-The production hand-offs of the evidence spine. One document goes through five repositories, in order:
+The hand-offs of the evidence spine, as a library. One document goes through five repositories, in order:
 
 | hop | what it does with the document |
 |---|---|
@@ -12,9 +12,9 @@ The production hand-offs of the evidence spine. One document goes through five r
 
 Each of the five repositories is tested alone and none imports another. Spine itself also imports CNS (`cns_composition.super_gate.Judged`, in `spine/ccc.py` and `spine/readers.py`), a sixth pin in `pyproject.toml`. What no single suite can see is the seams: whether the
 evidence that reaches the kernel is the evidence TIE produced, and whether the artifact at the gateway and the attempt
-at CCC are about the document HERALD read. **Spine is the one place that imports them together** and says how one hop's
-output becomes the next hop's input. Until now those three steps were written inside a test script in CNS
-(`chains/evidence_spine.py`); this repository is where a production caller gets them.
+at CCC are about the document HERALD read. **Spine imports them together** and says how one hop's
+output becomes the next hop's input. CNS's chain script (`chains/evidence_spine.py`) also imports all five and keeps its
+own versions of these steps; it does not call Spine, and no production caller of Spine exists yet.
 
 ## Role within the ≡TACK stack
 
@@ -27,10 +27,10 @@ output becomes the next hop's input. Until now those three steps were written in
 
 | module | hand-off |
 |---|---|
-| `spine.evidence` | TIE evidence to kernel objects: `kernel_root`, `kernel_evidence`, `tie_evidence_guard` |
+| `spine.evidence` | TIE evidence to kernel objects: `kernel_root`, `kernel_evidence`, `tie_evidence_guard` (which returns a `TieEvidenceGuard`), `tie_detail` |
 | `spine.door` | a kernel root to the artifact the gateway judges: `door` |
-| `spine.ccc` | the document to the attempt CCC judges: `ccc_ingest`, and which CCC writes carry a document |
-| `spine.readers` | `READERS` and `BINDINGS`: which document each seat's candidate is about, and what its verdict is bound to |
+| `spine.ccc` | the document to the attempt CCC judges: `ccc_ingest`, and which CCC writes carry a document: `WRITES_A_DOCUMENT`, `WRITES_NO_DOCUMENT`, `reads_write`, `binds_write`, `ccc_gated_doors`, `ccc_doors_all_named` |
+| `spine.readers` | `SEATS`, `READERS` and `BINDINGS`: which document each seat's candidate is about, and what its verdict is bound to |
 
 ## What is not here, on purpose
 
@@ -50,7 +50,7 @@ Spine is not an authority and not an orchestrator. It does not decide whether a 
 roster needs to check that the five gates are being asked about the same document. Spine does not make that check
 itself.
 
-Checked 2026-11-18 at the pinned commits (EXECUTED). With a root guard that says yes, `kernel_root` builds, and the
+Checked 2026-11-18 at the pins of that day (EXECUTED); the pins have moved since, and no test here checks the evidence-free root below. With a root guard that says yes, `kernel_root` builds, and the
 kernel registers, a root whose content is a different text from the one TIE verified. That mismatch is caught only by
 a roster that compares the seats' readings, as `tests/test_roster.py` does. With no TIE evidence at all, `kernel_root`
 still returns a root of one uncited proposition at the default INFERENCE status, and the kernel registers it; the same
@@ -82,8 +82,8 @@ pip install ".[dev]"
 pytest -q
 ```
 
-Every dependency is pinned to an exact commit in `pyproject.toml`, so an install gets the same code every time; moving a
-pin is a reviewed change. `tests/test_roster.py` feeds Spine's output to the real gates and a real roster and checks the
+The five hop repositories are pinned to exact commits in `pyproject.toml` and CNS to the release tag `v4.4.0`, so an install
+gets the same code of these six as long as that tag is not moved; moving a pin is a reviewed change. `tests/test_roster.py` feeds Spine's output to the real gates and a real roster and checks the
 refusals: another text at CCC, an authority the gateway does not hold, a root built from other words. It runs the roster twice over CCC: once with CCC's two safety opt-outs on, and once built the way a deployment builds it (a write permission and a human verifier, no opt-outs), where the one write the roster judged goes through once and nothing else does. The five commit pins were last moved together on 2026-11-20; the CNS pin was moved on its own to v4.3.0 on 2026-11-29 and to v4.4.0 on 2026-12-03. As counted on 2026-12-09 the five commit pins are behind their repositories' main by 10 (HERALD), 19 (TIE), 8 (Conservation_Kernel), 13 (Governance_Gateway) and 8 (CCC) commits. The 43 tests pass in a fresh install at the current pins (EXECUTED 2026-12-09 at `a0e0e74`).
 
 ## What this does not prove
