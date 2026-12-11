@@ -1,4 +1,4 @@
-"""Spine: the production hand-offs of the evidence spine.
+"""Spine: the hand-offs of the evidence spine, as a library (no production caller of it exists yet).
 
 HERALD reads a document; TIE records its signed export as evidence; the Conservation_Kernel judges a root built from
 that evidence; the Governance_Gateway judges the artifact at its admission door; CCC judges the attempt to take the
