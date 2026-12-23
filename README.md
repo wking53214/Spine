@@ -18,7 +18,7 @@ own versions of these steps; it does not call Spine, and no production caller of
 
 ## Role within the ≡TACK stack
 
-- **Depends on.** The five hop repositories and CNS, each pinned to an exact commit or tag in `pyproject.toml` (INSPECTED 2026-12-09): HERALD `bd2908d`, TIE `5465268`, Conservation_Kernel `32e6a19`, Governance_Gateway `1e9a064`, CCC `f1710d6`, CNS `v4.4.0`. Python 3.11 or newer.
+- **Depends on.** The five hop repositories and CNS, each pinned to an exact commit or tag in `pyproject.toml` (INSPECTED 2026-12-09, CNS 2026-12-23): HERALD `bd2908d`, TIE `5465268`, Conservation_Kernel `32e6a19`, Governance_Gateway `1e9a064`, CCC `f1710d6`, CNS `v4.5.1`. Python 3.11 or newer.
 - **Depended on by.** Declared, not verified: CNS's README says Spine ships the library functions of the evidence spine. No other consumer was found.
 - **How verified.** `pytest -q` runs 43 tests against the real repositories at those pins (EXECUTED 2026-12-09, Python 3.13, 43 passed). CI (`.github/workflows/tests.yml`) runs the same on Python 3.11 and 3.12 with a non-editable install; it was not run here.
 - **Library, not a service.** There is no server, command line or running process in this repository.
@@ -82,9 +82,9 @@ pip install ".[dev]"
 pytest -q
 ```
 
-The five hop repositories are pinned to exact commits in `pyproject.toml` and CNS to the release tag `v4.4.0`, so an install
+The five hop repositories are pinned to exact commits in `pyproject.toml` and CNS to the release tag `v4.5.1`, so an install
 gets the same code of these six as long as that tag is not moved; moving a pin is a reviewed change. `tests/test_roster.py` feeds Spine's output to the real gates and a real roster and checks the
-refusals: another text at CCC, an authority the gateway does not hold, a root built from other words. It runs the roster twice over CCC: once with CCC's two safety opt-outs on, and once built the way a deployment builds it (a write permission and a human verifier, no opt-outs), where the one write the roster judged goes through once and nothing else does. The five commit pins were last moved together on 2026-11-20; the CNS pin was moved on its own to v4.3.0 on 2026-11-29 and to v4.4.0 on 2026-12-03. As counted on 2026-12-09 the five commit pins are behind their repositories' main by 10 (HERALD), 19 (TIE), 8 (Conservation_Kernel), 13 (Governance_Gateway) and 8 (CCC) commits. The 43 tests pass in a fresh install at the current pins (EXECUTED 2026-12-09 at `a0e0e74`).
+refusals: another text at CCC, an authority the gateway does not hold, a root built from other words. It runs the roster twice over CCC: once with CCC's two safety opt-outs on, and once built the way a deployment builds it (a write permission and a human verifier, no opt-outs), where the one write the roster judged goes through once and nothing else does. The five commit pins were last moved together on 2026-11-20; the CNS pin was moved on its own to v4.3.0 on 2026-11-29, to v4.4.0 on 2026-12-03 and to v4.5.1 on 2026-12-23. As counted on 2026-12-09 the five commit pins are behind their repositories' main by 10 (HERALD), 19 (TIE), 8 (Conservation_Kernel), 13 (Governance_Gateway) and 8 (CCC) commits. The 43 tests pass in a fresh install at the current pins (EXECUTED 2026-12-09 at `a0e0e74`).
 
 ## What this does not prove
 
