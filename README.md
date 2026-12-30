@@ -13,8 +13,9 @@ The hand-offs of the evidence spine, as a library. One document goes through fiv
 Each of the five repositories is tested alone and none imports another. Spine itself also imports CNS (`cns_composition.super_gate.Judged`, in `spine/ccc.py` and `spine/readers.py`), a sixth pin in `pyproject.toml`. What no single suite can see is the seams: whether the
 evidence that reaches the kernel is the evidence TIE produced, and whether the artifact at the gateway and the attempt
 at CCC are about the document HERALD read. **Spine imports them together** and says how one hop's
-output becomes the next hop's input. CNS's chain script (`chains/evidence_spine.py`) also imports all five and keeps its
-own versions of these steps; it does not call Spine, and no production caller of Spine exists yet.
+output becomes the next hop's input. CNS's chain script (`chains/evidence_spine.py`) also imports all five. It is being moved onto
+these steps and the five readings, run at a Spine commit CNS pins (the CNS change follows this one). The rules they
+hold are locked in `tests/test_policy.py`. No production caller of Spine exists yet.
 
 ## Role within the ≡TACK stack
 
